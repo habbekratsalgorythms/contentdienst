@@ -58,3 +58,29 @@ footer a{color:var(--mu)}
 .brand{display:inline-block;margin-bottom:22px;animation:rise .7s both}.brand img{display:block;height:auto;max-width:200px}
 .chip{display:inline-block;background:#0b1830;border-radius:14px;padding:10px 16px;margin-bottom:14px}.chip img{display:block;height:auto;max-width:160px}
 .topbar .chip{margin:0;padding:6px 14px}.topbar .chip img{max-width:150px}
+
+/* Tabs voor pakketgroottes */
+:root{--tabon:#1f4fd8}@media (prefers-color-scheme:dark){:root{--tabon:#2c58e0}}
+.tabcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:26px}
+.tabcard:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--p1),var(--p2))}
+.tabhead h3{font-size:1.4rem;margin:6px 0 4px}.tabhead .sub{margin:0 0 16px}
+.tablist{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.tablist[hidden]{display:none}
+.tablist [role=tab]{font:inherit;font-weight:800;cursor:pointer;padding:11px 20px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.tablist [role=tab]:hover{border-color:var(--p1)}
+.tablist [role=tab][aria-selected=true]{background:var(--tabon);border-color:var(--tabon);color:#fff}
+.tablist [role=tab]:focus-visible,.btn:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.tabpanel[hidden]{display:none}
+.tabpanel+.tabpanel{border-top:1px dashed var(--line);margin-top:18px;padding-top:18px}
+.tabcard.js .tabpanel+.tabpanel{border:0;margin:0;padding:0}
+.panelgrid{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:26px;align-items:start}
+.pricebox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pricebox h4{margin:0;font-size:1rem;color:var(--mu)}
+.pricebox .pp{margin:0;font-size:1.05rem}
+.tabpanel .btn{width:100%;text-align:center}
+.tabpanel ul{list-style:none;padding:0;margin:0 0 20px}
+.tabpanel li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.tabpanel li:before{content:"\2713";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.grid.single{grid-template-columns:minmax(0,1fr)}
+.band .cta-row .btn.ghost{color:#fff}
+@media (max-width:640px){.panelgrid{grid-template-columns:1fr;gap:16px}.tabcard{padding:20px 16px}.tablist [role=tab]{flex:1 1 auto;padding:11px 14px}}
