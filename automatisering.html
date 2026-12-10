@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elke aanvraag binnen één minuut beantwoord | AI-automatisering voor installateurs</title>
+<meta name="description" content="Live demo: offerteaanvragen uit WhatsApp, mail en je website automatisch beantwoord en omgezet in een conceptofferte. Voor installatiebedrijven. €995 eenmalig, daarna €149 per maand.">
+<style>
+/* VOICE verkoop aan eigenaar installatiebedrijf: helder, warm, zelfverzekerd
+   IDEA de aanvraag stroomt als warm water door een koperen leiding en komt eruit als offerte
+   PICTURE live demo: inbox, leiding met stromende druppel, werkbon die zich vult, telefoon met antwoord
+   COLOUR nachtblauw, koper/vlamoranje, ijsblauw, wit
+   TYPE Archivo breed 850 + Archivo 400
+   LAYOUT laptop: titel boven, demo over volle breedte in drie kolommen; telefoon: gestapeld, stappenbalk sticky */
+:root{color-scheme:light dark;--night:#0a1630;--night2:#12234a;--cu:#ff6a2b;--cu2:#ffb27a;--ice:#7fd3ff;--ok:#3fd28b;--bg:light-dark(#f6f3ee,#0b0f1a);--ink:light-dark(#121826,#eef1f6);--grey:light-dark(#5d6576,#9aa3b5);--card:light-dark(#fff,#151b2b);--line:light-dark(#e3ded5,#262e42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d3a78 0,transparent 60%),var(--night);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:56px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Archivo;font-stretch:115%}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cu),#ff9a3d);display:grid;place-items:center}
+.pill{border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;font-size:13px;color:#cfd8ea}
+h1{font:850 clamp(36px,6vw,72px)/1.02 Archivo;font-stretch:118%;letter-spacing:-.025em;margin:44px 0 16px;max-width:15ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cu),#ffc15e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#c9d3e8;max-width:56ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px;max-width:720px}
+.stat{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:850 clamp(24px,3vw,34px)/1 Archivo;font-stretch:115%;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#aab6cf}
+.flow{position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,transparent,var(--cu),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:flow 3.5s linear infinite;opacity:.8}
+@keyframes flow{from{background-position:-40% 0}to{background-position:140% 0}}
+.demo{margin-top:-28px;position:relative;z-index:2}
+.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 10px 30px #0a163022}
+.st{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px;color:var(--grey);transition:.4s}
+.st i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:var(--line);color:var(--ink);transition:.4s}
+.st.on{color:var(--ink);background:color-mix(in srgb,var(--cu) 12%,transparent)}
+.st.on i{background:var(--cu);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--cu) 25%,transparent)}
+.st.done i{background:var(--ok);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px);gap:20px;margin-top:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h3{font:800 15px Archivo;font-stretch:112%;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.badge{background:var(--cu);color:#fff;border-radius:99px;font-size:12px;padding:2px 9px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:14px;padding:10px;cursor:pointer;transition:.25s}
+.item:hover{background:color-mix(in srgb,var(--ice) 10%,transparent)}
+.item[aria-current=true]{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 8%,transparent)}
+.item.in{animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+.ch{grid-row:span 2;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.ch svg{width:20px;height:20px}
+.WA{background:#25d36622;color:#1fae55}.Mail{background:#7fd3ff2a;color:#2a8fd0}.Web{background:#ff6a2b22;color:var(--cu)}
+.item b{font-weight:700;font-size:15px}
+.item small{grid-column:2;color:var(--grey);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cu);grid-row:span 2}
+.dot.sent{background:var(--ok)}
+.try{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.try label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+textarea{width:100%;font:15px/1.45 Archivo;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:110px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;font:700 15px Archivo;padding:12px 18px;min-height:46px;cursor:pointer;transition:.2s}
+.btn.cu{background:linear-gradient(135deg,var(--cu),#ff8f3d);color:#fff;box-shadow:0 8px 20px #ff6a2b44}
+.btn.cu:hover{transform:translateY(-1px);box-shadow:0 12px 26px #ff6a2b55}
+.btn.cu:disabled{background:var(--ok);box-shadow:none;transform:none;cursor:default}
+.btn.line{background:none;border:1px solid var(--line);color:var(--ink);width:100%;margin-top:8px}
+.bon{position:relative;overflow:hidden}
+.pipe{height:8px;border-radius:8px;background:var(--line);position:relative;margin:4px 0 18px;overflow:hidden}
+.pipe b{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--cu2),var(--cu));border-radius:8px;transition:width .8s ease}
+.sec{opacity:.25;transform:translateY(6px);transition:.5s;padding:14px 0;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0;padding-top:0}
+.sec.show{opacity:1;transform:none}
+.sec h4{margin:0 0 8px;font:800 13px Archivo;font-stretch:112%;color:var(--grey);display:flex;gap:8px;align-items:center}
+.sec h4 i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--cu);color:#fff;font-size:11px}
+.msg{font-size:16px;line-height:1.55;margin:0}
+mark{background:none;color:inherit;border-radius:4px;transition:.5s;padding:0 2px}
+.lit mark{background:color-mix(in srgb,var(--ice) 35%,transparent);box-shadow:0 0 0 1px var(--ice)}
+.lit mark.w{background:color-mix(in srgb,var(--cu) 25%,transparent);box-shadow:0 0 0 1px var(--cu)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.f{background:var(--bg);border-radius:12px;padding:10px 12px;opacity:0;transform:scale(.96);transition:.4s}
+.show .f{opacity:1;transform:none}
+.f span{display:block;font-size:12px;color:var(--grey)}
+.f b{font-size:15px}
+.f.miss b{color:var(--cu)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
+tr.row{opacity:0;transform:translateX(-10px);transition:.4s}
+.show tr.row{opacity:1;transform:none}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:12px;flex-wrap:wrap}
+.total span{color:var(--grey);font-size:14px}
+.total b{font:850 clamp(30px,4vw,44px)/1 Archivo;font-stretch:115%;font-variant-numeric:tabular-nums}
+.acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.acts small{color:var(--grey);font-size:13px}
+.phone{background:#0d0f14;border-radius:38px;padding:10px;box-shadow:0 30px 60px #0a163040,inset 0 0 0 2px #2a2f3a;position:sticky;top:96px}
+.screen{background:#e9e1d6;border-radius:30px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
+:root[data-theme=dark] .screen{background:#0f1a1d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .screen{background:#0f1a1d}}
+.bar{background:#075e54;color:#fff;padding:26px 14px 10px;display:flex;gap:10px;align-items:center}
+.bar i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cu),#ff9a3d);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.bar b{font-size:15px;display:block}.bar small{font-size:12px;opacity:.8}
+.chat{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.bub{max-width:86%;padding:8px 10px 18px;border-radius:12px;position:relative;line-height:1.4;color:#111;box-shadow:0 1px 1px #0002}
+.bub small{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667}
+.them{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px;opacity:0;transform:translateY(8px) scale(.97);transition:.4s}
+.me.show{opacity:1;transform:none}
+.typing{align-self:flex-end;background:#d9fdd3;border-radius:12px;padding:10px 14px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#5a7;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.4}}
+.timer{text-align:center;font-size:12px;color:#556;margin-top:4px}
+.how{padding-block:72px 24px}
+h2{font:850 clamp(28px,3.6vw,44px)/1.05 Archivo;font-stretch:115%;letter-spacing:-.02em;margin:0 0 28px;max-width:20ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.col svg{width:44px;height:44px;margin-bottom:10px}
+.col b{font:800 18px Archivo;font-stretch:110%;display:block;margin-bottom:4px}
+.col p{margin:0;color:var(--grey)}
+.price{margin-block:24px 72px;background:var(--night);color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;overflow:hidden}
+.price h2{color:#fff;margin-bottom:12px}
+.price p{color:#c9d3e8;margin:0}
+.tag{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;padding:22px}
+.tag b{font:850 48px/1 Archivo;font-stretch:115%;display:block}
+.tag b small{font-size:18px;font-weight:600;color:#c9d3e8}
+.tag ul{margin:14px 0 0;padding:0;list-style:none;color:#dbe3f2}
+.tag li{padding:5px 0 5px 26px;position:relative}
+.tag li::before{content:"";position:absolute;left:0;top:10px;width:14px;height:8px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.note{font-size:13px;color:var(--grey);padding-bottom:40px}
+@media(max-width:1080px){.grid{grid-template-columns:minmax(0,280px) minmax(0,1fr)}.phonecol{grid-column:1/-1;max-width:340px;margin:0 auto;width:100%}.phone{position:relative;top:0}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.price{grid-template-columns:minmax(0,1fr)}.st{font-size:0;justify-content:center;padding:8px}.st i{font-size:13px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:10px}}
+@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.logo img{height:44px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+.back{color:#cfd8ea;font-size:14px;text-decoration:none}
+.back:hover{color:#fff}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.cta small{color:#c9d3e8;font-size:13px}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;color:var(--grey)}
+footer a{color:inherit}
+</style></head><body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="index.html" aria-label="Terug naar HabbekratsAlgorythms"><img src="logo.svg" alt="HabbekratsAlgorythms" width="147" height="44"></a>
+      <a class="back" href="index.html">← Alle diensten</a>
+    </div>
+    <h1>Elke aanvraag binnen <em>één minuut</em> beantwoord.</h1>
+    <span class="pill">Nieuw: AI-automatisering voor installateurs</span>
+    <p class="lead" style="margin-top:14px">WhatsApp, mail en je website komen op één plek binnen. De klant krijgt meteen antwoord, en jij krijgt een offerte die klaarstaat. Jij drukt alleen nog op versturen.</p>
+    <div class="stats">
+      <div class="stat"><b id="kNew">0</b><span>offertes klaar om te versturen</span></div>
+      <div class="stat"><b>40 sec</b><span>tot de klant antwoord heeft</span></div>
+      <div class="stat"><b id="kVal">€0</b><span>aan open offertes</span></div>
+    </div>
+  </div>
+  <div class="flow"></div>
+</section>
+
+<div class="wrap demo">
+  <div class="steps" id="steps">
+    <div class="st"><i>1</i>Binnengekomen</div>
+    <div class="st"><i>2</i>Herkend</div>
+    <div class="st"><i>3</i>Klant beantwoord</div>
+    <div class="st"><i>4</i>Offerte klaar</div>
+  </div>
+  <div class="grid">
+    <aside class="card">
+      <h3>Inbox <span class="badge" id="badge">0 nieuw</span></h3>
+      <div id="list"></div>
+      <form class="try" id="newForm">
+        <label for="newText">Typ zelf een aanvraag</label>
+        <textarea id="newText">Hoi, onze cv-ketel lekt en is 14 jaar oud. Kunnen jullie een nieuwe combiketel plaatsen? Adres Lindelaan 8, Zwolle. Liefst volgende week. Groet, Sanne</textarea>
+        <button class="btn line" type="submit">Laat binnenkomen via WhatsApp</button>
+      </form>
+    </aside>
+    <main class="card bon">
+      <div class="pipe"><b id="pipe"></b></div>
+      <div id="bon"></div>
+    </main>
+    <div class="phonecol">
+      <div class="phone"><div class="screen">
+        <div class="bar"><i>WI</i><div><b>Warmhuis Installatie</b><small>reageert automatisch</small></div></div>
+        <div class="chat" id="chat"></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<section class="wrap how">
+  <h2>Zo simpel werkt het voor jou</h2>
+  <div class="cols">
+    <div class="col"><svg viewBox="0 0 44 44"><rect x="4" y="10" width="36" height="26" rx="6" fill="#ff6a2b22"/><path d="M8 14l14 11 14-11" stroke="#ff6a2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>Alles op één plek</b><p>Geen gezoek meer tussen je telefoon, mail en Werkspot. Elke aanvraag staat in één overzicht.</p></div>
+    <div class="col"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#3fd28b22"/><path d="M22 12v11l7 4" stroke="#1fae55" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>Klant wacht nooit</b><p>Ook als je op een dak staat, krijgt de klant direct een vriendelijk antwoord en wordt gevraagd om foto's.</p></div>
+    <div class="col"><svg viewBox="0 0 44 44"><rect x="9" y="5" width="26" height="34" rx="5" fill="#7fd3ff2a"/><path d="M15 15h14M15 21h14M15 27h8" stroke="#2a8fd0" stroke-width="3" stroke-linecap="round"/></svg><b>Offerte in één klik</b><p>Op basis van jouw eigen prijslijst. Controleren, aanpassen als je wilt, versturen. Klaar.</p></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="price">
+    <div><h2>Eén gemiste klus kost meer dan dit hele systeem.</h2><p>Een gemiste ketelvervanging is al snel €2.500 omzet. Wij richten alles in, koppelen je mail, WhatsApp en website, en zetten jouw prijzen erin.</p></div>
+    <div class="tag"><b>€995 <small>eenmalig</small></b><div style="margin-top:6px;color:#c9d3e8">daarna €149 per maand voor beheer</div>
+      <ul><li>Binnen 2 weken live</li><li>Jouw prijslijst en huisstijl</li><li>Wekelijks overzicht van wat openstaat</li><li>Maandelijks opzegbaar</li></ul>
+      <div class="cta"><a class="btn cu" href="mailto:habbekratsalgorythms@gmail.com?subject=Demo%20automatisering%20aanvragen">Plan een demo van 15 minuten</a><small>of mail naar habbekratsalgorythms@gmail.com</small></div></div>
+  </section>
+  <p class="note">De demo hierboven gebruikt een verzonnen installatiebedrijf (Warmhuis Installatie), verzonnen klanten en voorbeeldprijzen. Prijzen incl. 21% btw. Alleen voor ondernemers.</p>
+</div>
+<footer><div class="wrap">SpotlessPro - HabbekratsAlgorythms (vof) · KvK 90491483 · btw-id NL865334754B01 · Schokkerstraat 35-B, 4781 AH Moerdijk · <a href="mailto:habbekratsalgorythms@gmail.com">habbekratsalgorythms@gmail.com</a><br><a href="voorwaarden.html">Algemene voorwaarden</a> · <a href="privacy.html">Privacyverklaring</a></div></footer>
+
+<script>
+{
+const prices={combiketel:['Combiketel HR CW4, incl. montage',2150],onderhoud:['Onderhoudsbeurt cv-ketel',95],warmtepomp:['Hybride warmtepomp 5 kW, incl. montage',4890],lekkage:['Lekkage opsporen en verhelpen',185],boiler:['Elektrische boiler 80 L, incl. montage',890],thermostaat:['Slimme thermostaat, incl. installatie',245],afvoer:['Oude ketel afvoeren',75],voorrij:['Voorrijkosten',45]};
+const rules=[[/combi\w*|nieuwe ketel|ketel vervang\w*/i,['combiketel','afvoer']],[/hybride warmtepomp|warmtepomp/i,['warmtepomp']],[/onderhoud\w*/i,['onderhoud']],[/boiler/i,['boiler']],[/slimme thermostaat|thermostaat/i,['thermostaat']],[/lekt|lekkage|druppelt/i,['lekkage']]];
+const reADR=/[A-Z][a-z]+(?:straat|weg|laan|plein|singel|dijk|kade|hof)\s+\d+\w?(?:,?\s*[A-Z][a-z]+)?/;
+const reWHEN=/volgende week|deze week|maandag|dinsdag|woensdag|donderdag|vrijdag|zo snel mogelijk/i;
+const ICON={WA:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c.1.2.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>',Mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',Web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'};
+let reqs=[
+ {id:1,ch:'WA',from:'Mark de Wit',time:'14:52',status:'new',text:'Goedemiddag, wij willen van het gas af. Is een hybride warmtepomp iets voor ons? Rijtjeshuis uit 1985, Kerkstraat 21 Deventer. Graag een prijs. Mark'},
+ {id:2,ch:'Mail',from:'Fatima El Amrani',time:'13:58',status:'new',text:'Beste, onze boiler doet het niet meer, geen warm water. Kunt u deze week een nieuwe plaatsen? Adres: Molenweg 3, Apeldoorn.'},
+ {id:3,ch:'Web',from:'Jan Hofstra',time:'gisteren',status:'new',text:'Jaarlijkse onderhoudsbeurt cv en misschien een slimme thermostaat erbij. Wanneer kan dat? Esdoornlaan 40, Hattem.'},
+ {id:4,ch:'Mail',from:'Petra Mulder',time:'ma',status:'sent',text:'Er druppelt water onder de ketel. Kunt u langskomen? Beukenstraat 12, Zwolle. Liefst maandag.'}
+];
+let cur=0,nextId=5,run=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€'+Math.round(n).toLocaleString('nl-NL');
+const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
+function parse(r){
+  let items=['voorrij'],work=[];
+  rules.forEach(([re,k])=>{if(re.test(r.text)){items.push(...k);work.push(prices[k[0]][0].split(',')[0])}});
+  const adr=(r.text.match(reADR)||[''])[0],when=(r.text.match(reWHEN)||[''])[0];
+  return {items:[...new Set(items)],work:work.join(' + ')||'Onduidelijk, foto gevraagd',adres:adr,when};
+}
+function marked(r){
+  let h=esc(r.text);
+  rules.forEach(([re])=>{h=h.replace(new RegExp(re.source,'i'),m=>`<mark class="w">${m}</mark>`)});
+  const p=parse(r);
+  [p.adres,p.when].filter(Boolean).forEach(s=>{h=h.replace(esc(s),`<mark>${esc(s)}</mark>`)});
+  return h;
+}
+const total=p=>{const sub=p.items.reduce((s,i)=>s+prices[i][1],0);return {sub,tot:sub*1.21}};
+function renderList(fresh){
+  $('list').innerHTML=reqs.map(r=>`<button class="item${r.id===fresh?' in':''}" aria-current="${r.id===cur}" data-id="${r.id}"><span class="ch ${r.ch}">${ICON[r.ch]}</span><b>${esc(r.from)}</b><span class="dot ${r.status}"></span><small>${esc(parse(r).work)}</small></button>`).join('');
+  const open=reqs.filter(r=>r.status==='new');
+  $('badge').textContent=open.length+' nieuw';
+  count($('kNew'),open.length,v=>Math.round(v));
+  count($('kVal'),open.reduce((s,r)=>s+total(parse(r)).tot,0),eur);
+}
+function count(el,to,fmt){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=fmt(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function setStep(n){[...$('steps').children].forEach((s,i)=>{s.className='st'+(i<n-1?' done':i===n-1?' on':'')});$('pipe').style.width=(n/4*100)+'%'}
+async function play(id){
+  const my=++run;cur=id;renderList();
+  const r=reqs.find(x=>x.id===id),p=parse(r),t=total(p),first=r.from.split(' ')[0];
+  const miss=[!p.adres&&'adres',!p.when&&'gewenste datum'].filter(Boolean);
+  const reply=`Hoi ${first}, bedankt voor je aanvraag! 👋 We hebben hem goed ontvangen en je krijgt vandaag nog een offerte.${miss.length?' Kun je ons nog je '+miss.join(' en ')+' sturen?':''} Stuur gerust een foto van de huidige situatie, dan kunnen we scherper prijzen.`;
+  const chName={WA:'WhatsApp',Mail:'mail',Web:'je website'}[r.ch];
+  $('bon').innerHTML=`
+   <div class="sec" id="s1"><h4><i>1</i>Binnengekomen via ${chName} · ${esc(r.time)}</h4><p class="msg" id="m">${marked(r)}</p></div>
+   <div class="sec" id="s2"><h4><i>2</i>Automatisch herkend</h4><div class="fields">
+     <div class="f"><span>Klant</span><b>${esc(r.from)}</b></div>
+     <div class="f"><span>Werk</span><b>${esc(p.work)}</b></div>
+     <div class="f ${p.adres?'':'miss'}"><span>Adres</span><b>${esc(p.adres||'Ontbreekt, nagevraagd')}</b></div>
+     <div class="f ${p.when?'':'miss'}"><span>Wanneer</span><b>${esc(p.when||'Ontbreekt, nagevraagd')}</b></div></div></div>
+   <div class="sec" id="s4"><h4><i>4</i>Conceptofferte uit jouw prijslijst</h4>
+     <table>${p.items.map((i,k)=>`<tr class="row" style="transition-delay:${k*.12}s"><td>${esc(prices[i][0])}</td><td class="n">${eur(prices[i][1])}</td></tr>`).join('')}</table>
+     <div class="total"><span>Totaal incl. 21% btw</span><b id="tot">€0</b></div>
+     <div class="acts">${r.status==='new'?'<button class="btn cu" id="send">Offerte versturen →</button><small>Je kunt alles nog aanpassen.</small>':'<button class="btn cu" disabled>✓ Verstuurd</button><small>Opvolging staat klaar als de klant na 5 dagen niet reageert.</small>'}</div></div>`;
+  $('chat').innerHTML=`<div class="bub them">${esc(r.text)}<small>${esc(r.time)}</small></div><div class="typing" id="typ"><i></i><i></i><i></i></div><div class="bub me" id="me">${esc(reply)}<small>${esc(r.time)} ✓✓</small></div>`;
+  const sb=$('send');if(sb)sb.onclick=()=>{r.status='sent';sb.disabled=true;sb.textContent='✓ Verstuurd';renderList()};
+  const go=async(ms,fn)=>{await wait(ms);if(my!==run)throw 0;fn()};
+  try{
+    await go(60,()=>{setStep(1);$('s1').classList.add('show')});
+    await go(900,()=>{setStep(2);$('m').parentElement.classList.add('lit');$('s2').classList.add('show')});
+    await go(1100,()=>{setStep(3);$('typ').classList.add('show')});
+    await go(1200,()=>{$('typ').classList.remove('show');$('me').classList.add('show')});
+    await go(700,()=>{setStep(4);$('s4').classList.add('show');count($('tot'),t.tot,eur)});
+  }catch(e){}
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)play(+b.dataset.id)});
+$('newForm').addEventListener('submit',e=>{e.preventDefault();const t=$('newText').value.trim();if(!t)return;const m=t.match(/(?:groet|groeten|gr)\w*,?\s*([A-Z][a-z]+)/);const now=new Date();const r={id:nextId++,ch:'WA',from:m?m[1]:'Nieuwe klant',time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),status:'new',text:t};reqs.unshift(r);cur=r.id;renderList(r.id);play(r.id);if(innerWidth<760)$('steps').scrollIntoView({behavior:'smooth'})});
+play(1);
+}
+</script>
+</body></html>
